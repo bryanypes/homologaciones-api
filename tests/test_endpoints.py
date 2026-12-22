@@ -4,6 +4,8 @@ from unittest.mock import AsyncMock, patch, MagicMock
 from uuid import uuid4
 import io
 
+from conftest import ADMIN_EMAIL, ADMIN_PASSWORD, RECTOR_EMAIL, RECTOR_PASSWORD
+
 def fake_pdf() -> bytes:
     return b"%PDF-1.4\n1 0 obj\n<< /Type /Catalog >>\nendobj\nxref\n0 1\n0000000000 65535 f\ntrailer\n<< /Size 1 /Root 1 0 R >>\nstartxref\n9\n%%EOF"
 
@@ -17,14 +19,14 @@ async def _registrar_estudiante(client: AsyncClient, email: str) -> str:
 
 async def _login_rector(client: AsyncClient) -> str:
     r = await client.post("/api/v1/auth/login", json={
-        "email": "vicerrector@universidad.edu.co", "password": "Rector2024!"
+        "email": RECTOR_EMAIL, "password": RECTOR_PASSWORD
     })
     assert r.status_code == 200, "El seed del rector no corrió"
     return r.json()["access_token"]
 
 async def _login_admin(client: AsyncClient) -> str:
     r = await client.post("/api/v1/auth/login", json={
-        "email": "admin@universidad.edu.co", "password": "Admin2024!"
+        "email": ADMIN_EMAIL, "password": ADMIN_PASSWORD
     })
     assert r.status_code == 200, "El seed del admin no corrió"
     return r.json()["access_token"]

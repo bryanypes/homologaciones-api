@@ -1,5 +1,6 @@
 import sys
 import os
+import secrets
 from uuid import uuid4
 from unittest.mock import AsyncMock, MagicMock, patch
 
@@ -38,9 +39,9 @@ async def override_get_db():
 
 
 ADMIN_EMAIL = "admin@universidad.edu.co"
-ADMIN_PASSWORD = "Admin2024!"
+ADMIN_PASSWORD = secrets.token_urlsafe(16)
 RECTOR_EMAIL = "vicerrector@universidad.edu.co"
-RECTOR_PASSWORD = "Rector2024!"
+RECTOR_PASSWORD = secrets.token_urlsafe(16)
 
 ESTUDIANTE = {
     "nombre": "Carlos",

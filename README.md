@@ -67,14 +67,14 @@ Ver `.env.example`. Obligatorias: `DATABASE_URL`, `DATABASE_URL_ASYNC`, `SECRET_
 
 ## Usuarios iniciales (seed)
 
-Al arrancar por primera vez se crean:
+Al arrancar se crean estos usuarios si no existen. La clave de cada uno se toma de una variable de entorno, sin valor por defecto; si falta, el usuario no se crea y queda un aviso en el log.
 
-| Email | Password | Rol |
-|-------|----------|-----|
-| `admin@universidad.edu.co` | `Admin2024!` | Admin |
-| `vicerrector@universidad.edu.co` | `Rector2024!` | Vicerrector |
+| Email | Variable de la clave | Rol |
+|-------|----------------------|-----|
+| `admin@universidad.edu.co` | `SEED_ADMIN_PASSWORD` | Admin |
+| `vicerrector@universidad.edu.co` | `SEED_VICERRECTOR_PASSWORD` | Vicerrector |
 
-En un despliegue real hay que cambiar estas contraseñas. El admin crea los coordinadores desde `POST /api/v1/usuarios/`; el registro público solo crea estudiantes.
+Cambiar la variable no cambia la clave de un usuario que ya existe. El admin crea los coordinadores desde `POST /api/v1/usuarios/`; el registro público solo crea estudiantes.
 
 ## Pruebas
 

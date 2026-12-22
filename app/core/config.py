@@ -24,6 +24,10 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
     RESET_PASSWORD_TOKEN_EXPIRE_MINUTES: int = 30
 
+    # Claves de los usuarios iniciales (sin ellas no se crean)
+    SEED_ADMIN_PASSWORD: Optional[str] = None
+    SEED_VICERRECTOR_PASSWORD: Optional[str] = None
+
     # OpenAI
     OPENAI_API_KEY: str
 
