@@ -66,6 +66,8 @@ DATABASE_URL_ASYNC=postgresql+asyncpg://dev:dev@postgres:5432/homologaciones
 REDIS_URL=redis://redis:6379
 SECRET_KEY=cualquier_string_largo
 OPENAI_API_KEY=sk-...
+SEED_ADMIN_PASSWORD=<clave del admin inicial>
+SEED_VICERRECTOR_PASSWORD=<clave del vicerrector inicial>
 ```
 
 Nota: `postgres` y `redis` son los hostnames dentro de Docker, no `localhost`.

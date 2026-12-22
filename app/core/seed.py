@@ -2,7 +2,11 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 from app.models.academico import Institucion, Facultad, Programa, Asignatura
 from app.models.usuario import Usuario, Rol
+from app.core.config import settings
 import bcrypt
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 async def crear_usuario_inicial(db: AsyncSession):
@@ -11,21 +15,25 @@ async def crear_usuario_inicial(db: AsyncSession):
             "nombre": "Admin",
             "apellido": "Sistema",
             "email": "admin@universidad.edu.co",
-            "password": "Admin2024!",
+            "variable": "SEED_ADMIN_PASSWORD",
             "rol": Rol.ADMIN,
         },
         {
             "nombre": "Vicerrector",
             "apellido": "Académico",
             "email": "vicerrector@universidad.edu.co",
-            "password": "Rector2024!",
+            "variable": "SEED_VICERRECTOR_PASSWORD",
             "rol": Rol.VICERRECTOR,
         },
     ]
     for u in usuarios_iniciales:
         result = await db.execute(select(Usuario).where(Usuario.email == u["email"]))
         if not result.scalar_one_or_none():
-            password_hash = bcrypt.hashpw(u["password"].encode("utf-8"), bcrypt.gensalt()).decode("utf-8")
+            password = getattr(settings, u["variable"])
+            if not password:
+                logger.warning("No se creó el usuario inicial con rol %s: falta %s", u["rol"].value, u["variable"])
+                continue
+            password_hash = bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt()).decode("utf-8")
             db.add(Usuario(
                 nombre=u["nombre"],
                 apellido=u["apellido"],
