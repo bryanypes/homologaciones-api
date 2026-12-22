@@ -1,5 +1,7 @@
 # HomologaIA — Sistema de Gestión de Homologaciones Académicas (backend)
 
+> **Proyecto académico finalizado.** Ya no está en uso ni recibe mantenimiento; el código se conserva como referencia.
+
 API de HomologaIA, la plataforma de la Corporación Universitaria Autónoma del Cauca para tramitar solicitudes de homologación. Compara con IA el certificado de notas del estudiante con el pensum de destino y genera la resolución en Word.
 
 | Dato | Valor |
